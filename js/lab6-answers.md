@@ -5,7 +5,6 @@ Admission number: 227168
 
 ## 1. Why does PHP check the member number again?
 Because javascript validation in the browser can be disabled. A user could disable javascript or submit data using another method.Server-side validation ensures that only valid member numbers are accepted.
-
 ## 2. What does 'issd' mean in bind_param?
 They tell MySQL how to handle each value when executing the prepared statement for instance i is interger refering to the farmer's ID, s is string refering to the delivery date, s is another string refering to the delivery session and d is double refering to the litres delivered.
 
