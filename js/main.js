@@ -50,17 +50,16 @@ const deliveryForm = document.querySelector('#delivery-form');
 const formMessage = document.querySelector('#form-message');
 
 function recordDelivery(event) {
-    event.preventDefault();
-    checkMember();
-    checkLitres();
+  checkMember();
+  checkLitres();
 
-    if (member.classList.contains('invalid')) {
-        member.focus();
-    } else if (litres.classList.contains('invalid')) {
-        litres.focus();
-    } else {
-        formMessage.textContent = 'Checked: ' + member.value + ', ' + litres.value + ' litres. Nothing is sent yet: that needs a server.';
-    }
+  if (member.classList.contains('invalid')) {
+    event.preventDefault();
+    member.focus();
+  } else if (litres.classList.contains('invalid')) {
+    event.preventDefault();
+    litres.focus();
+  }
 }
 
 if (deliveryForm) {
@@ -103,7 +102,7 @@ if (totalCell) {
 
     for (const row of rows) {
         const cells = row.querySelectorAll('td');
-        if (cells[4].textContent === 'Yes') {
+       if (cells.length > 4 && cells[4].textContent === 'Yes') {
             total = total + Number(cells[3].textContent);
         }
     }
